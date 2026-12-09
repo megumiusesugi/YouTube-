@@ -1,4 +1,4 @@
-# YukihanaClipPlayer v0.1.0
+# YukihanaClipPlayer v0.2.0
 
 PC・Androidのブラウザ共通のYouTube区間再生テストページ。YouTube IFrame Player APIを利用するため、APIキー・バックエンドは不要です。
 
@@ -10,7 +10,7 @@ PC・Androidのブラウザ共通のYouTube区間再生テストページ。YouT
 5. Pages画面に表示されたHTTPS URLをPCとスマホで開く。file://での動作確認は対象外。
 
 ## 使い方
-初期状態は動画ID `JeaYuL0W0kg` の01:13:30〜01:14:10。区間を再生ボタンを押す。
+初期状態は動画ID `JeaYuL0W0kg` の01:13:30〜01:14:10。共有URLでは自動再生を試みます。制限された場合は再生・再開ボタンを押してください。
 
 URL形式： `https://<GitHubユーザー名>.github.io/YukihanaClipPlayer/?v=JeaYuL0W0kg&start=4410&end=4450&speed=2`
 
@@ -26,3 +26,10 @@ v: YouTube ID、start/end: 秒、speed: 再生速度。設定欄でYouTube URL�
 PCとAndroidで、開始時刻、終了時の自動停止、再視聴、速度変更、URLコピーから別端末で同じ区間を開けることを確認してください。問題があれば診断ログをコピーして送ってください。
 
 公式API: https://developers.google.com/youtube/iframe_api_reference?hl=ja
+
+## v0.2.0
+- iframeとAPIを並行読み込みし、初回の二重読み込みを廃止。
+- 区間の終了制限はページ側の一時停止で実現（前景タブで約80ms間隔の監視）。
+- 制限解除・続きから、区間の30秒前、±30秒は通常モードに移行。区間を再視聴で元の指定に戻ります。
+- 実際の読み込み時間はYouTube側、ネットワーク、広告、自動再生制限によります。
+- 更新は既存リポジトリにファイルを上書きし、.gitを残してコミット・Push origin。Pages設定は変更不要。
